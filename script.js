@@ -143,17 +143,22 @@ document.addEventListener('DOMContentLoaded', () => {
         card.className = 'card';
         card.style.animationDelay = `${batchIndex * 60}ms`;
 
-        const downloadLink = item.html || item.video.replace(/(_video)?\.mp4$/, '.html');
-        const catClass     = getCategoryClass(item.category);
+        const isHtmlPreview = !item.video && !!item.html;
+        const downloadLink  = item.html || item.video.replace(/(_video)?\.mp4$/, '.html');
+        const catClass      = getCategoryClass(item.category);
 
-        card.innerHTML = `
-            <div class="video-wrapper">
-                <video
+        const mediaMarkup = isHtmlPreview
+            ? `<iframe src="${item.html}" loading="lazy" sandbox="allow-scripts" style="width:100%;height:100%;border:0;pointer-events:none;display:block;" title="${item.title}"></iframe>`
+            : `<video
                     data-src="${item.video}"
                     preload="none" muted playsinline loop
                     controlsList="nodownload" oncontextmenu="return false;"
                 ></video>
-                <div class="status-overlay">&#9654;</div>
+                <div class="status-overlay">&#9654;</div>`;
+
+        card.innerHTML = `
+            <div class="video-wrapper">
+                ${mediaMarkup}
                 ${item.creator ? `
                     <div class="creator-badge" title="Creator: ${item.creator}">
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -204,24 +209,26 @@ document.addEventListener('DOMContentLoaded', () => {
         const wrapper = card.querySelector('.video-wrapper');
         const overlay = card.querySelector('.status-overlay');
 
-        video.addEventListener('error', () => {
-            wrapper.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-secondary);font-size:0.85rem;">Video unavailable</div>`;
-        });
+        if (video) {
+            video.addEventListener('error', () => {
+                wrapper.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-secondary);font-size:0.85rem;">Video unavailable</div>`;
+            });
 
-        // Hover autoplay logic
-        wrapper.addEventListener('mouseenter', () => {
-            if (video.paused) {
-                video.play().catch(err => console.log('Autoplay ditolak browser:', err));
-                overlay.style.opacity = '0';
-            }
-        });
+            // Hover autoplay logic
+            wrapper.addEventListener('mouseenter', () => {
+                if (video.paused) {
+                    video.play().catch(err => console.log('Autoplay ditolak browser:', err));
+                    overlay.style.opacity = '0';
+                }
+            });
 
-        wrapper.addEventListener('mouseleave', () => {
-            if (!video.paused) {
-                video.pause();
-                overlay.style.opacity = '1';
-            }
-        });
+            wrapper.addEventListener('mouseleave', () => {
+                if (!video.paused) {
+                    video.pause();
+                    overlay.style.opacity = '1';
+                }
+            });
+        }
 
         return card;
     }
