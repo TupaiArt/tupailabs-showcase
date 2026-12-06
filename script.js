@@ -143,11 +143,14 @@ document.addEventListener('DOMContentLoaded', () => {
         card.className = 'card';
         card.style.animationDelay = `${batchIndex * 60}ms`;
 
-        const isHtmlPreview = !item.video && !!item.html;
-        const downloadLink  = item.html || item.video.replace(/(_video)?\.mp4$/, '.html');
-        const catClass      = getCategoryClass(item.category);
+        const isImagePreview = !!item.image;
+        const isHtmlPreview  = !item.video && !item.image && !!item.html;
+        const downloadLink   = item.html || item.video.replace(/(_video)?\.mp4$/, '.html');
+        const catClass       = getCategoryClass(item.category);
 
-        const mediaMarkup = isHtmlPreview
+        const mediaMarkup = isImagePreview
+            ? `<img src="${item.image}" alt="${item.title}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">`
+            : isHtmlPreview
             ? `<iframe src="${item.html}" loading="lazy" sandbox="allow-scripts" style="width:100%;height:100%;border:0;pointer-events:none;display:block;" title="${item.title}"></iframe>`
             : `<video
                     data-src="${item.video}"
