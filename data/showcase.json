@@ -1,5 +1,23 @@
 [
   {
+    "title": "Retro Pixel Crescent Pine Fjord",
+    "subtitle": "Midnight Nordic Fjord & Fireflies",
+    "category": "Retro Tech",
+    "video": "videos/retro-pixel-crescent-pine-fjord-night.mp4",
+    "html": "videos/retro-pixel-crescent-pine-fjord-night.html",
+    "creator": "Pukish",
+    "duration": "10s"
+  },
+  {
+    "title": "Retro Pixel Sunset Alpine Lake",
+    "subtitle": "Vaporwave Sunset & Alpine Peaks",
+    "category": "Retro Tech",
+    "video": "videos/retro-pixel-sunset-alpine-lake-horizon.mp4",
+    "html": "videos/retro-pixel-sunset-alpine-lake-horizon.html",
+    "creator": "Pukish",
+    "duration": "10s"
+  },
+  {
     "title": "3D Badge Stok Flash Sale",
     "subtitle": "Countdown Flip Card",
     "category": "3D",
