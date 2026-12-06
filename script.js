@@ -124,7 +124,8 @@ document.addEventListener('DOMContentLoaded', () => {
         batch.forEach((item, batchIndex) => {
             const card = createCard(item, batchIndex);
             gridContainer.appendChild(card);
-            loadObserver.observe(card.querySelector('video'));
+            const video = card.querySelector('video');
+            if (video) loadObserver.observe(video);
         });
 
         rendered += batch.length;
